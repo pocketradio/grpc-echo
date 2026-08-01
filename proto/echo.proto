@@ -1,0 +1,24 @@
+syntax="proto3";
+
+package echo;
+
+option go_package = "grpc-echo/pb";
+
+service TextService{
+    rpc Echo(TextRequest) returns (TextResponse);
+    rpc Uppercase(TextRequest) returns (TextResponse);
+    rpc Reverse(TextRequest) returns(TextResponse);
+    rpc WordCount(TextRequest) returns (CountResponse);
+}
+
+message TextRequest{
+    string text = 1;
+}
+
+message TextResponse{
+    string text = 1;
+}
+
+message CountResponse{
+    int32 count = 1;
+}
